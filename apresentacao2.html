@@ -108,8 +108,7 @@
     <div id="deck-scaler">
 
       <!-- ==================== SLIDE 1: CAPA ==================== -->
-      <section class="slide active bg-institutional text-white relative" data-notes="Boas-vindas à equipe de Desenvolvimento de Agronegócios e ao time operacional do Centro Cooperativo Sicoob (CCS). Objetivo da reunião de hoje: traduzir o Acordo de Cooperação nº 37/2026 em um roteiro prático e seguro para orientar as 14 Centrais e as Cooperativas Singulares no ciclo do PAA 2027.">
-        <!-- Padrão decorativo sutil -->
+      <section class="slide active bg-institutional text-white relative" data-notes="Boas-vindas à equipe de Desenvolvimento de Agronegócios e ao time operacional do Centro Cooperativo Sicoob (CCS). Começaremos com uma visão rápida de como o PAA opera e dos volumes movimentados nos últimos anos, para em seguida detalhar o mecanismo completo do Acordo de Cooperação nº 37/2026.">
         <div class="absolute -right-24 -top-24 w-[520px] h-[520px] rounded-full bg-emerald-400/10 blur-2xl"></div>
         <div class="absolute -left-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-teal-300/10 blur-2xl"></div>
 
@@ -149,7 +148,7 @@
             Acordo de Cooperação <span class="text-emerald-300">nº 37/2026</span>
           </h1>
           <p class="text-2xl text-emerald-100/90 font-normal leading-relaxed max-w-4xl">
-            Mecanismo de Operação de Contas-Poupança Vinculadas do Programa de Aquisição de Alimentos (PAA)
+            Funcionamento do PAA, Escala Nacional e Mecanismo de Operação de Contas-Poupança Vinculadas
           </p>
         </div>
 
@@ -165,12 +164,278 @@
             </div>
           </div>
         </div>
-        <!-- Barra inferior esmeralda -->
         <div class="h-2.5 w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500"></div>
       </section>
 
-      <!-- ==================== SLIDE 2: LINHA DO TEMPO E DIMENSÃO ==================== -->
-      <section class="slide" data-notes="Dar boas-vindas à equipe de Desenvolvimento de Agronegócios e aos profissionais operacionais do CCS. Ressaltar que a Conab já concluiu a comunicação formal às 27 SUREGs via Ofício Circular Interno em 14/12/2026, enviou a relação de contatos regionais e já encaminhou a minuta do Ato de Superintendência de Área (SEI 58516981).">
+      <!-- ==================== SLIDE 2: COMO FUNCIONA O PAA ==================== -->
+      <section class="slide" data-notes="Nivelar rapidamente com a equipe do Sicoob como o PAA funciona na ponta. O objetivo deste slide é mostrar por que o dinheiro fica bloqueado na conta vinculada e só é liberado parceladamente via Ofício Anexo 3: o pagamento ocorre somente após a comprovação das entregas de alimentos ou sementes pela organização da agricultura familiar.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Visão Geral da Política Pública</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Como Funciona o PAA na Conab (Visão em 1 Minuto)</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Lei nº 14.628/2023</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
+          <!-- Ciclo em 4 passos -->
+          <div class="grid grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col relative">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                  <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Etapa 1</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Seleção e Contratação</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Cooperativas e associações da agricultura familiar (com <strong>CAF</strong>) submetem propostas nos editais da Conab (PAANet). Aprovado o projeto, firma-se o <strong>Termo de Pactuação (TPAF)</strong>.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col relative">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
+                  <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Etapa 2</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Empenho e Depósito (OB)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                A SUREG solicita abertura das contas na cooperativa parceira e deposita o valor do projeto via <strong>Ordem Bancária (OB)</strong> na <strong>conta-poupança bloqueada</strong> da organização.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col relative">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center">
+                  <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-black text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">Etapa 3</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Entregas e Ateste</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Os agricultores entregam alimentos ou sementes à rede socioassistencial (cozinhas solidárias, bancos de alimentos, CRAS, escolas e hospitais). A SUREG confere e atesta os documentos de entrega.
+              </p>
+            </div>
+
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 shadow-md flex flex-col relative">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center">
+                  <i data-lucide="banknote" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-black text-emerald-950 bg-emerald-300 px-2.5 py-1 rounded-full">Etapa 4</span>
+              </div>
+              <h3 class="font-extrabold text-white text-base mb-2">Liberação (Anexo 3)</h3>
+              <p class="text-xs text-emerald-100 leading-relaxed">
+                Com as entregas comprovadas, a SUREG envia o <strong>Ofício Anexo 3</strong> autorizando a cooperativa de crédito a transferir o valor para a <strong>conta de livre movimentação</strong> em até 2 dias úteis, viabilizando o pagamento aos produtores.
+              </p>
+            </div>
+          </div>
+
+          <!-- Painel Inferior: Modalidades + Por que o Bloqueio -->
+          <div class="grid grid-cols-12 gap-5 flex-1">
+            <div class="col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-3">
+                <i data-lucide="sprout" class="w-4 h-4"></i> Principais Frentes Operacionalizadas pela Conab
+              </div>
+              <div class="grid grid-cols-2 gap-3 flex-1">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="font-extrabold text-slate-800 text-xs mb-1">Compra com Doação Simultânea (CDS)</div>
+                  <p class="text-[11px] text-slate-600 leading-snug">Principal frente da Conab: compra direta de organizações da agricultura familiar com doação à rede socioassistencial e Cozinhas Solidárias.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="font-extrabold text-slate-800 text-xs mb-1">PAA Sementes &amp; Emergencial</div>
+                  <p class="text-[11px] text-slate-600 leading-snug">Aquisição de sementes crioulas/varietais e ações emergenciais de segurança alimentar junto a povos e comunidades tradicionais.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="font-extrabold text-slate-800 text-xs mb-1">Compra Direta &amp; Formação de Estoques</div>
+                  <p class="text-[11px] text-slate-600 leading-snug">Apoio à sustentação de preços e estoques reguladores/estratégicos de produtos da agricultura familiar.</p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                  <div class="font-extrabold text-emerald-900 text-xs mb-1">Duplo Impacto da Política</div>
+                  <p class="text-[11px] text-emerald-800 leading-snug">Geração de renda garantida no campo com compra pública sem licitação + abastecimento alimentar para famílias em vulnerabilidade.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-5 bg-amber-50 border border-amber-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-2.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i> O Papel Estratégico do Sicoob no Ciclo
+                </div>
+                <p class="text-sm text-amber-950 leading-relaxed mb-3">
+                  O mecanismo de <strong>duas contas</strong> (bloqueada + livre movimentação) existe para assegurar que o recurso público federal só seja liberado à medida que os alimentos chegam à ponta.
+                </p>
+              </div>
+              <div class="bg-white/80 border border-amber-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+                <strong class="text-emerald-900 block mb-1">Por que essa parceria é decisiva?</strong>
+                Leva capilaridade bancária gratuita a municípios onde muitas organizações da agricultura familiar já se relacionam com o cooperativismo de crédito, agilizando aberturas de contas e pagamentos.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">2 / 14</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 3: VOLUMES OPERACIONALIZADOS (2022-2026) ==================== -->
+      <section class="slide" data-notes="Apresentar a dimensão financeira e a retomada recente do PAA nos últimos 5 anos (2022 a 2026) com presença nas 27 Unidades da Federação. Enfatizar que o orçamento saltou de R$ 216 milhões em 2022 para o recorde histórico nominal de R$ 1,25 bilhão em 2025, sustentando patamar próximo de R$ 1 bilhão em 2026 (R$ 933 milhões atualizados, com R$ 808 milhões empenhados na Ação 2798 até novembro). Alinhar a mensagem: o valor para o Sicoob está no fortalecimento do ecossistema cooperativista e na presença no agro familiar em todo o país (respeitando tarifa zero e LGPD).">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Escala Financeira e Presença nas 27 UFs</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Volumes Operacionalizados do PAA (2022–2026)</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Recursos Federais • 5 Anos</span>
+        </header>
+
+        <div class="flex-1 px-10 py-5 flex flex-col justify-between gap-4">
+          <!-- KPIs de Destaque -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-emerald-900 text-white rounded-2xl px-5 py-3.5 shadow-sm flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Recorde Histórico Nominal (2025)</div>
+                <div class="text-2xl font-black tracking-tight">R$ 1,25 bilhão</div>
+                <div class="text-[11px] text-emerald-100/80">Salto de ~5,8x frente a 2022 (R$ 216 milhões)</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Orçamento Atualizado (2026)</div>
+                <div class="text-2xl font-black text-slate-800 tracking-tight">R$ 933 milhões</div>
+                <div class="text-[11px] text-slate-500">R$ 808M empenhados (Ação 2798 até nov/2026)</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                <i data-lucide="map" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Execução em Todo o País</div>
+                <div class="text-2xl font-black text-emerald-800 tracking-tight">27 UFs (5 Regiões)</div>
+                <div class="text-[11px] text-slate-500">Sinergia com 14 Centrais e +4.700 PAs Sicoob</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico de Colunas + Tabela Contextual -->
+          <div class="grid grid-cols-12 gap-5 flex-1 min-h-0">
+            <!-- Gráfico Proporcional (2022–2026) -->
+            <div class="col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Evolução Anual (R$ milhões / bilhões)</h3>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">2022 – 2026</span>
+              </div>
+
+              <!-- Área das barras (altura fixa para precisão de escala) -->
+              <div class="flex-1 flex items-end justify-between gap-3 px-2 pt-6 pb-2 border-b border-slate-200">
+                <!-- 2022: 216 / 1250 = 17.3% -->
+                <div class="flex-1 flex flex-col items-center h-full justify-end">
+                  <span class="text-[11px] font-extrabold text-slate-600 mb-1.5">R$ 216M</span>
+                  <div class="w-full max-w-[54px] bg-slate-300 rounded-t-lg transition-all" style="height: 17.5%;"></div>
+                </div>
+                <!-- 2023: 1040 / 1250 = 83.2% -->
+                <div class="flex-1 flex flex-col items-center h-full justify-end">
+                  <span class="text-[11px] font-extrabold text-emerald-800 mb-1.5">R$ 1,04B</span>
+                  <div class="w-full max-w-[54px] bg-emerald-600 rounded-t-lg transition-all" style="height: 83%;"></div>
+                </div>
+                <!-- 2024: ~778M a 1B (ponto médio ~889M = 71%) -->
+                <div class="flex-1 flex flex-col items-center h-full justify-end">
+                  <span class="text-[10px] font-extrabold text-teal-800 mb-1.5 text-center leading-tight">R$ 778M<br>a 1,0B</span>
+                  <div class="w-full max-w-[54px] bg-teal-500 rounded-t-lg transition-all" style="height: 70%;"></div>
+                </div>
+                <!-- 2025: 1250 / 1250 = 100% -->
+                <div class="flex-1 flex flex-col items-center h-full justify-end">
+                  <span class="text-[11px] font-black text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded mb-1.5">R$ 1,25B</span>
+                  <div class="w-full max-w-[54px] bg-gradient-to-t from-emerald-800 to-emerald-500 rounded-t-lg shadow-sm ring-2 ring-amber-400/70" style="height: 98%;"></div>
+                </div>
+                <!-- 2026: 933 / 1250 = 74.6% -->
+                <div class="flex-1 flex flex-col items-center h-full justify-end">
+                  <span class="text-[11px] font-extrabold text-emerald-900 mb-1.5">R$ 933M</span>
+                  <div class="w-full max-w-[54px] bg-emerald-700 rounded-t-lg transition-all" style="height: 75%;"></div>
+                </div>
+              </div>
+
+              <!-- Rótulos dos anos -->
+              <div class="grid grid-cols-5 gap-3 px-2 pt-2 text-center text-xs font-extrabold text-slate-700">
+                <span>2022</span>
+                <span>2023</span>
+                <span>2024</span>
+                <span class="text-amber-700">2025 ★</span>
+                <span class="text-emerald-800">2026</span>
+              </div>
+              <div class="mt-2 text-[10px] text-slate-400 text-center">
+                Valores federais totais (empenhados / orçamento atualizado), incluindo execução direta via Conab.
+              </div>
+            </div>
+
+            <!-- Tabela Detalhada de Contexto -->
+            <div class="col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <table class="w-full text-left border-collapse flex-1">
+                <thead>
+                  <tr class="bg-slate-800 text-white text-[11px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3.5 w-[11%]">Ano</th>
+                    <th class="py-2.5 px-3.5 w-[29%]">Valor / Orçamento</th>
+                    <th class="py-2.5 px-3.5 w-[60%]">Status e Contexto de Execução</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-xs">
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3.5 font-extrabold text-slate-700">2022</td>
+                    <td class="py-2.5 px-3.5 font-bold text-slate-700">~R$ 216 milhões <span class="block text-[10px] font-normal text-slate-500">(empenhado)</span></td>
+                    <td class="py-2.5 px-3.5 text-slate-600 leading-snug">Executado sob o nome <strong>Alimenta Brasil</strong> (MP nº 1.061/2021), sendo <strong>R$ 65,5 milhões</strong> aplicados diretamente via Conab.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 hover:bg-emerald-50/40">
+                    <td class="py-2.5 px-3.5 font-extrabold text-emerald-800">2023</td>
+                    <td class="py-2.5 px-3.5 font-bold text-emerald-800">~R$ 1,04 bilhão <span class="block text-[10px] font-normal text-slate-500">(empenhado)</span></td>
+                    <td class="py-2.5 px-3.5 text-slate-600 leading-snug">Retomada do PAA (<strong>Lei nº 14.628/2023</strong>) com créditos extraordinários; <strong>R$ 591 milhões</strong> aplicados diretamente pela Conab.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3.5 font-extrabold text-teal-800">2024</td>
+                    <td class="py-2.5 px-3.5 font-bold text-teal-800">~R$ 778M a R$ 1B</td>
+                    <td class="py-2.5 px-3.5 text-slate-600 leading-snug">Execução diluída entre estados/municípios (Termo de Adesão), PAA-Leite e operações Conab, com retração frente ao pico de 2023.</td>
+                  </tr>
+                  <tr class="bg-amber-50/70 hover:bg-amber-50">
+                    <td class="py-2.5 px-3.5 font-black text-amber-800">2025</td>
+                    <td class="py-2.5 px-3.5 font-black text-amber-900">R$ 1,25 bilhão <span class="block text-[10px] font-semibold text-amber-700">(recorde histórico)</span></td>
+                    <td class="py-2.5 px-3.5 text-slate-700 leading-snug"><strong>Maior orçamento nominal da história</strong> do programa, incluindo créditos extraordinários para compras institucionais e municipais.</td>
+                  </tr>
+                  <tr class="bg-emerald-50/60 hover:bg-emerald-50">
+                    <td class="py-2.5 px-3.5 font-black text-emerald-900">2026</td>
+                    <td class="py-2.5 px-3.5 font-black text-emerald-900">R$ 933 milhões <span class="block text-[10px] font-semibold text-emerald-700">(orçamento atualizado)</span></td>
+                    <td class="py-2.5 px-3.5 text-slate-700 leading-snug">Previsão inicial de R$ 800M na LOA, ampliada no exercício (<strong>R$ 808 milhões empenhados</strong> na Ação 2798 até novembro/2026).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Faixa Inferior de Convergência -->
+          <div class="bg-slate-800 text-slate-100 rounded-xl px-5 py-2.5 flex items-center justify-between text-xs">
+            <span class="flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-emerald-400"></i> <strong>Oportunidade 2027–2031:</strong> Fluxo contínuo de recursos federais em todas as 27 SUREGs ampliando a inclusão financeira cooperativista da agricultura familiar.</span>
+            <span class="font-bold text-emerald-300 shrink-0 ml-4">Tarifa Zero • Foco Social</span>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">3 / 14</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 4: LINHA DO TEMPO E DIMENSÃO ==================== -->
+      <section class="slide" data-notes="Consolidar o histórico do Acordo de Cooperação nº 37/2026 e destacar o status de prontidão da Conab: comunicação formal às 27 SUREGs já expedida em 14/12/2026 via Ofício Circular Interno, relação de contatos regionais enviada ao Sicoob e minuta do Ato de Superintendência de Área (SEI 58516981) já encaminhada.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Contexto e Vigência</span>
@@ -291,11 +556,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">2 / 12</span>
+          <span class="font-bold text-emerald-700">4 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 3: ARQUITETURA DE GOVERNANÇA ==================== -->
+      <!-- ==================== SLIDE 5: ARQUITETURA DE GOVERNANÇA ==================== -->
       <section class="slide" data-notes="Destacar que o acordo-quadro com a Confederação elimina a necessidade de múltiplos acordos estaduais, mas o relacionamento bancário operacional do dia a dia ocorre diretamente entre cada SUREG e a Cooperativa Singular Aderente.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -407,11 +672,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">3 / 12</span>
+          <span class="font-bold text-emerald-700">5 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 4: ETAPA ZERO - ANEXO 6 ==================== -->
+      <!-- ==================== SLIDE 6: ETAPA ZERO - ANEXO 6 ==================== -->
       <section class="slide" data-notes="Alinhar na reunião o cronograma das primeiras adesões e confirmar se o envio consolidado mensal à GEPAF será centralizado pela nova equipe de Desenvolvimento de Agronegócios/Operações no CCS.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -422,7 +687,6 @@
         </header>
 
         <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-4">
-          <!-- Fluxo em 4 etapas -->
           <div class="grid grid-cols-4 gap-4 flex-1">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
@@ -504,7 +768,6 @@
             </div>
           </div>
 
-          <!-- Alerta Vermelho -->
           <div class="bg-red-50 border-l-4 border-red-600 rounded-r-xl px-5 py-3.5 flex items-center gap-3.5 shadow-sm">
             <div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
               <i data-lucide="shield-alert" class="w-5 h-5"></i>
@@ -517,11 +780,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">4 / 12</span>
+          <span class="font-bold text-emerald-700">6 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 5: ESTRUTURA DAS CONTAS E TARIFA ZERO ==================== -->
+      <!-- ==================== SLIDE 7: ESTRUTURA DAS CONTAS E TARIFA ZERO ==================== -->
       <section class="slide" data-notes="Reforçar que o AC nº 37/2026 trabalha exclusivamente com contas-poupança (bloqueada + livre movimentação vinculada). Os recursos depositados via OB pertencem ao orçamento do PAA conforme Termo de Pactuação (TPAF), jamais caracterizando remuneração ou repasse à cooperativa.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -532,7 +795,6 @@
         </header>
 
         <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
-          <!-- Diagrama de 2 Contas -->
           <div class="grid grid-cols-11 gap-4 items-stretch flex-1">
             <!-- Conta 1 -->
             <div class="col-span-5 bg-white rounded-2xl border-2 border-emerald-700 p-6 shadow-sm flex flex-col">
@@ -607,7 +869,6 @@
             </div>
           </div>
 
-          <!-- Pilar Tarifa Zero -->
           <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-2xl p-5 flex items-center gap-5 shadow-md">
             <div class="w-14 h-14 rounded-2xl bg-emerald-400/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
               <i data-lucide="badge-percent" class="w-8 h-8 text-emerald-300"></i>
@@ -623,11 +884,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">5 / 12</span>
+          <span class="font-bold text-emerald-700">7 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 6: FLUXO FASE 1 ==================== -->
+      <!-- ==================== SLIDE 8: FLUXO FASE 1 ==================== -->
       <section class="slide" data-notes="Frisar que o Anexo 4 (Termo de Autorização da organização) respalda a cooperativa perante a organização para cumprir ordens da Conab, mas NÃO substitui a ordem formal prévia da Conab (Anexo 3) para qualquer resgate, transferência, remanejamento ou devolução.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -639,7 +900,6 @@
 
         <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-4">
           <div class="grid grid-cols-5 gap-3.5 flex-1">
-            <!-- Passo 1 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">1</span>
@@ -651,7 +911,6 @@
               </p>
             </div>
 
-            <!-- Passo 2 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">2</span>
@@ -666,7 +925,6 @@
               </div>
             </div>
 
-            <!-- Passo 3 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">3</span>
@@ -681,7 +939,6 @@
               </div>
             </div>
 
-            <!-- Passo 4 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">4</span>
@@ -693,7 +950,6 @@
               </p>
             </div>
 
-            <!-- Passo 5 -->
             <div class="bg-white rounded-2xl border-2 border-amber-400 p-4 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center">5</span>
@@ -717,11 +973,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">6 / 12</span>
+          <span class="font-bold text-emerald-700">8 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 7: FLUXO FASE 2 ==================== -->
+      <!-- ==================== SLIDE 9: FLUXO FASE 2 ==================== -->
       <section class="slide" data-notes="Enfatizar dois pontos críticos nesta etapa: o SLA máximo de 2 dias úteis após o recebimento do Ofício Anexo 3 para transferir os valores à conta de livre movimentação, e o tratamento dos rendimentos da conta bloqueada, que pertencem integralmente ao Tesouro Nacional.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -733,7 +989,6 @@
 
         <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
           <div class="grid grid-cols-4 gap-4 flex-1">
-            <!-- Passo 6 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-9 h-9 rounded-full bg-emerald-700 text-white font-black text-base flex items-center justify-center">6</span>
@@ -748,7 +1003,6 @@
               </div>
             </div>
 
-            <!-- Passo 7 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-9 h-9 rounded-full bg-emerald-700 text-white font-black text-base flex items-center justify-center">7</span>
@@ -763,7 +1017,6 @@
               </div>
             </div>
 
-            <!-- Passo 8 -->
             <div class="bg-emerald-900 text-white rounded-2xl p-5 shadow-md flex flex-col ring-2 ring-emerald-500">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-9 h-9 rounded-full bg-emerald-400 text-emerald-950 font-black text-base flex items-center justify-center">8</span>
@@ -780,7 +1033,6 @@
               </div>
             </div>
 
-            <!-- Passo 9 -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <span class="w-9 h-9 rounded-full bg-slate-700 text-white font-black text-base flex items-center justify-center">9</span>
@@ -793,7 +1045,6 @@
             </div>
           </div>
 
-          <!-- Card de Atenção: Rendimentos -->
           <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
             <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
               <i data-lucide="coins" class="w-6 h-6"></i>
@@ -806,11 +1057,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">7 / 12</span>
+          <span class="font-bold text-emerald-700">9 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 8: GUIA RÁPIDO DOS 6 ANEXOS ==================== -->
+      <!-- ==================== SLIDE 10: GUIA RÁPIDO DOS 6 ANEXOS ==================== -->
       <section class="slide" data-notes="Material desenhado como folha de consulta rápida para o CCS incluir nos comunicados e manuais internos voltados às 14 Centrais e aos gerentes dos Postos de Atendimento.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -882,11 +1133,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">8 / 12</span>
+          <span class="font-bold text-emerald-700">10 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 9: TRAVAS, RESPONSABILIDADES E CONTINUIDADE ==================== -->
+      <!-- ==================== SLIDE 11: TRAVAS, RESPONSABILIDADES E CONTINUIDADE ==================== -->
       <section class="slide" data-notes="Confirmar com a equipe técnica do CCS se a parametrização da trava sistêmica de impenhorabilidade e marcação de recursos públicos no sistema único do Sicoob já está ativa, testada e disponível para as cooperativas singulares.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -897,7 +1148,6 @@
         </header>
 
         <div class="flex-1 px-10 py-6 grid grid-cols-2 gap-4">
-          <!-- Bloco 1 -->
           <div class="bg-white rounded-2xl border-l-4 border-l-emerald-700 border border-slate-200 p-5 shadow-sm flex flex-col">
             <div class="flex items-center gap-3 mb-2.5">
               <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
@@ -910,7 +1160,6 @@
             </p>
           </div>
 
-          <!-- Bloco 2 -->
           <div class="bg-white rounded-2xl border-l-4 border-l-red-600 border border-slate-200 p-5 shadow-sm flex flex-col">
             <div class="flex items-center gap-3 mb-2.5">
               <div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
@@ -923,7 +1172,6 @@
             </p>
           </div>
 
-          <!-- Bloco 3 -->
           <div class="bg-white rounded-2xl border-l-4 border-l-slate-700 border border-slate-200 p-5 shadow-sm flex flex-col">
             <div class="flex items-center gap-3 mb-2.5">
               <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -938,7 +1186,6 @@
             </ul>
           </div>
 
-          <!-- Bloco 4 -->
           <div class="bg-white rounded-2xl border-l-4 border-l-amber-500 border border-slate-200 p-5 shadow-sm flex flex-col">
             <div class="flex items-center gap-3 mb-2.5">
               <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -957,12 +1204,12 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">9 / 12</span>
+          <span class="font-bold text-emerald-700">11 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 10: FISCALIZAÇÃO, TRANSPARÊNCIA E LGPD ==================== -->
-      <section class="slide" data-notes="Ressaltar o prazo de transparência ativa (Cláusula 11ª, item 11.2), cujo limite de 20 dias venceu em 27/12/2026 — será checado no Slide 12 para juntada do comprovante no SEI. Destacar também a diferença entre o prazo contratual de 2 dias úteis (Sicoob -> Conab) e o prazo regulatório de 3 dias úteis (Conab -> ANPD).">
+      <!-- ==================== SLIDE 12: FISCALIZAÇÃO, TRANSPARÊNCIA E LGPD ==================== -->
+      <section class="slide" data-notes="Ressaltar o prazo de transparência ativa (Cláusula 11ª, item 11.2), cujo limite de 20 dias venceu em 27/12/2026 — será checado no Slide 14 para juntada do comprovante no SEI. Destacar também a diferença entre o prazo contratual de 2 dias úteis (Sicoob -> Conab) e o prazo regulatório de 3 dias úteis (Conab -> ANPD).">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Conformidade e Prazos Legais</span>
@@ -972,7 +1219,6 @@
         </header>
 
         <div class="flex-1 px-10 py-6 grid grid-cols-3 gap-5">
-          <!-- Coluna 1 -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
             <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
               <i data-lucide="gavel" class="w-6 h-6"></i>
@@ -994,7 +1240,6 @@
             </ul>
           </div>
 
-          <!-- Coluna 2 -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
             <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
               <i data-lucide="globe" class="w-6 h-6"></i>
@@ -1016,7 +1261,6 @@
             </div>
           </div>
 
-          <!-- Coluna 3 -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
             <div class="w-12 h-12 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center mb-4">
               <i data-lucide="fingerprint" class="w-6 h-6"></i>
@@ -1041,11 +1285,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">10 / 12</span>
+          <span class="font-bold text-emerald-700">12 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 11: FAQ OPERACIONAL ==================== -->
+      <!-- ==================== SLIDE 13: FAQ OPERACIONAL ==================== -->
       <section class="slide" data-notes="Este slide responde diretamente aos questionamentos práticos que costumam surgir nos Postos de Atendimento ao operar contas vinculadas do PAA, servindo de base para o material de orientação do Sicoob às cooperativas.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -1099,11 +1343,11 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">11 / 12</span>
+          <span class="font-bold text-emerald-700">13 / 14</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 12: CHECKLIST E CANAIS OFICIAIS ==================== -->
+      <!-- ==================== SLIDE 14: CHECKLIST E CANAIS OFICIAIS ==================== -->
       <section class="slide" data-notes="Conduzir a checagem item a item dos 4 pontos do checklist (referentes ao e-mail de 14/12/2026) com a equipe do CCS, registrar os nomes dos pontos focais definitivos e alinhar a previsão de chegada dos primeiros Termos de Adesão (Anexo 6) para o ciclo do PAA 2027.">
         <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
           <div>
@@ -1203,7 +1447,7 @@
 
         <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
           <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
-          <span class="font-bold text-emerald-700">12 / 12</span>
+          <span class="font-bold text-emerald-700">14 / 14</span>
         </footer>
       </section>
 
@@ -1227,9 +1471,9 @@
       <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 hidden sm:inline">Conab &amp; Sicoob • AC nº 37/2026</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
       <div class="w-36 bg-slate-800 h-1.5 rounded-full overflow-hidden">
-        <div id="progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 8.33%"></div>
+        <div id="progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 7.14%"></div>
       </div>
-      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300">01 / 12</span>
+      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300">01 / 14</span>
     </div>
 
     <div class="flex items-center gap-2">
