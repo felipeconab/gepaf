@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alinhamento Operacional — Acordo de Cooperação nº 37/2026 (Conab & Sicoob)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html, body { margin: 0; padding: 0; background: #0f172a; overflow: hidden; height: 100%; width: 100%; }
+
+    /* Palco 16:9 escalável */
+    #stage-viewport {
+      width: 100vw;
+      height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    #deck-scaler {
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      position: relative;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #1e293b;
+      overflow: hidden;
+    }
+    .slide.active {
+      display: flex;
+      animation: slideFade 0.22s ease-out;
+    }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gradientes institucionais Conab / Sicoob */
+    .bg-institutional {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 48%, #065f46 100%);
+    }
+    .bg-header-bar {
+      background: linear-gradient(90deg, #064e3b 0%, #047857 100%);
+    }
+
+    /* Impressão / Exportação para PDF (1 slide por página paisagem) */
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body {
+        background: #ffffff !important;
+        overflow: visible !important;
+        height: auto !important;
+        width: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #controls-bar, #notes-drawer { display: none !important; }
+      #stage-viewport {
+        width: auto !important;
+        height: auto !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #deck-scaler {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        margin: 0 !important;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Palco Principal -->
+  <div id="stage-viewport">
+    <div id="deck-scaler">
+
+      <!-- ==================== SLIDE 1: CAPA ==================== -->
+      <section class="slide active bg-institutional text-white relative" data-notes="Boas-vindas à equipe de Desenvolvimento de Agronegócios e ao time operacional do Centro Cooperativo Sicoob (CCS). Objetivo da reunião de hoje: traduzir o Acordo de Cooperação nº 37/2026 em um roteiro prático e seguro para orientar as 14 Centrais e as Cooperativas Singulares no ciclo do PAA 2027.">
+        <!-- Padrão decorativo sutil -->
+        <div class="absolute -right-24 -top-24 w-[520px] h-[520px] rounded-full bg-emerald-400/10 blur-2xl"></div>
+        <div class="absolute -left-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-teal-300/10 blur-2xl"></div>
+
+        <!-- Barra superior com espaço para logos -->
+        <div class="relative z-10 flex items-center justify-between px-14 pt-12">
+          <div class="flex items-center gap-4">
+            <div class="bg-white/10 backdrop-blur border border-white/20 px-5 py-2.5 rounded-xl flex items-center gap-3">
+              <i data-lucide="wheat" class="w-6 h-6 text-emerald-300"></i>
+              <div class="leading-tight">
+                <div class="text-sm font-black tracking-wider uppercase">CONAB</div>
+                <div class="text-[10px] text-emerald-200 uppercase tracking-widest">SUPAF • GEPAF</div>
+              </div>
+            </div>
+            <span class="text-emerald-400 font-light text-2xl">&amp;</span>
+            <div class="bg-white/10 backdrop-blur border border-white/20 px-5 py-2.5 rounded-xl flex items-center gap-3">
+              <i data-lucide="landmark" class="w-6 h-6 text-teal-300"></i>
+              <div class="leading-tight">
+                <div class="text-sm font-black tracking-wider uppercase">SICOOB CONFEDERAÇÃO</div>
+                <div class="text-[10px] text-emerald-200 uppercase tracking-widest">Centro Cooperativo Sicoob</div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 08 de janeiro de 2027
+            </span>
+          </div>
+        </div>
+
+        <!-- Bloco Central -->
+        <div class="relative z-10 flex-1 flex flex-col justify-center px-14 max-w-5xl">
+          <div class="inline-flex items-center gap-2 text-emerald-300 font-bold text-sm uppercase tracking-[0.2em] mb-4">
+            <span class="w-8 h-0.5 bg-emerald-400 inline-block"></span>
+            Reunião de Alinhamento Operacional
+          </div>
+          <h1 class="text-[52px] font-black leading-[1.1] tracking-tight mb-5">
+            Acordo de Cooperação <span class="text-emerald-300">nº 37/2026</span>
+          </h1>
+          <p class="text-2xl text-emerald-100/90 font-normal leading-relaxed max-w-4xl">
+            Mecanismo de Operação de Contas-Poupança Vinculadas do Programa de Aquisição de Alimentos (PAA)
+          </p>
+        </div>
+
+        <!-- Rodapé Institucional -->
+        <div class="relative z-10 px-14 pb-10">
+          <div class="border-t border-white/15 pt-5 flex items-center justify-between text-sm text-emerald-100/80">
+            <div class="flex items-center gap-6">
+              <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-emerald-300"></i> <strong>Processo SEI:</strong> 21200.009466/2026-31</span>
+              <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-300"></i> Reunião Presencial — Conab Matriz, Brasília/DF</span>
+            </div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-emerald-300">
+              Abrangência Nacional • PAA
+            </div>
+          </div>
+        </div>
+        <!-- Barra inferior esmeralda -->
+        <div class="h-2.5 w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500"></div>
+      </section>
+
+      <!-- ==================== SLIDE 2: LINHA DO TEMPO E DIMENSÃO ==================== -->
+      <section class="slide" data-notes="Dar boas-vindas à equipe de Desenvolvimento de Agronegócios e aos profissionais operacionais do CCS. Ressaltar que a Conab já concluiu a comunicação formal às 27 SUREGs via Ofício Circular Interno em 14/12/2026, enviou a relação de contatos regionais e já encaminhou a minuta do Ato de Superintendência de Área (SEI 58516981).">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Contexto e Vigência</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Linha do Tempo, Marcos e Dimensão da Parceria</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">AC nº 37/2026</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
+          <!-- Linha do Tempo Horizontal -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+              <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-emerald-600"></i> Evolução Institucional do Acordo
+            </div>
+            <div class="relative grid grid-cols-6 gap-3">
+              <div class="absolute top-3.5 left-6 right-6 h-0.5 bg-emerald-200 z-0"></div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow">1</div>
+                <div class="mt-2 text-xs font-extrabold text-emerald-800">22/05/2026</div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug">Reunião inicial na SUPAF e construção da proposta nacional</p>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow">2</div>
+                <div class="mt-2 text-xs font-extrabold text-emerald-800">Out/2026</div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug">Chancela PROGE (Parecer SEI nº 108/2026) e ajustes finais</p>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shadow">3</div>
+                <div class="mt-2 text-xs font-extrabold text-emerald-800">07/12/2026</div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug">Assinatura eletrônica do Acordo de Cooperação nº 37/2026</p>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shadow">4</div>
+                <div class="mt-2 text-xs font-extrabold text-emerald-800">10/12/2026</div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug">Publicação do extrato no DOU — início da eficácia</p>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold shadow">5</div>
+                <div class="mt-2 text-xs font-extrabold text-emerald-800">14/12/2026</div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug">Ofício Circular às 27 SUREGs e envio de contatos ao Sicoob</p>
+              </div>
+
+              <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-4 ring-amber-100 shadow">6</div>
+                <div class="mt-2 text-xs font-extrabold text-amber-700">08/01/2027</div>
+                <p class="text-[11px] text-slate-700 font-semibold mt-1 leading-snug">Alinhamento operacional e início das operações em rede</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Cards de Dimensão e Vigência -->
+          <div class="grid grid-cols-2 gap-4 flex-1">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="target" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide text-emerald-900 mb-1.5">Objeto do Acordo</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Abertura, manutenção e operacionalização <strong>gratuita</strong> de <strong>contas-poupança bloqueadas (vinculadas)</strong> e de <strong>livre movimentação vinculadas</strong> para pagamentos às organizações da agricultura familiar no PAA.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 shadow-sm flex gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/15 text-emerald-300 flex items-center justify-center shrink-0">
+                <i data-lucide="globe-2" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-sm font-extrabold uppercase tracking-wide text-emerald-300 mb-2">Capilaridade Nacional</h3>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                    <div class="text-2xl font-black text-white">14</div>
+                    <div class="text-[11px] text-emerald-200 leading-tight">Cooperativas Centrais</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                    <div class="text-2xl font-black text-white">+4.700</div>
+                    <div class="text-[11px] text-emerald-200 leading-tight">Pontos de Atendimento</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2.5 text-center">
+                    <div class="text-2xl font-black text-white">2.468</div>
+                    <div class="text-[11px] text-emerald-200 leading-tight">Municípios Alcançados</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide text-slate-800 mb-1.5">Vigência e Prorrogação</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <strong>60 meses</strong> — de <strong>07/12/2026 até 07/12/2031</strong>. Prorrogável por Termo Aditivo até o <strong>limite máximo decenal (10 anos)</strong>, nos termos do art. 38 da Portaria SEGES/MGI nº 3.506/2025.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex gap-4">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="scale" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide text-slate-800 mb-1.5">Fundamentação Legal</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  <strong>Lei nº 14.628/2023</strong>, <strong>Decreto nº 11.802/2023</strong>, <strong>LGPD</strong> (Lei nº 13.709/2018) e, por analogia de governança administrativa, Lei nº 13.019/2014 e Portaria SEGES/MGI nº 3.506/2025.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">2 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 3: ARQUITETURA DE GOVERNANÇA ==================== -->
+      <section class="slide" data-notes="Destacar que o acordo-quadro com a Confederação elimina a necessidade de múltiplos acordos estaduais, mas o relacionamento bancário operacional do dia a dia ocorre diretamente entre cada SUREG e a Cooperativa Singular Aderente.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Papéis e Responsabilidades</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Arquitetura de Governança (Quem Faz o Quê)</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">4 Atores Integrados</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-center">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-5 w-[24%]">Ator</th>
+                  <th class="py-3.5 px-5 w-[22%]">Papel no Acordo</th>
+                  <th class="py-3.5 px-5 w-[54%]">Principais Atribuições Operacionais</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-4 px-5 align-top">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-slate-800">Conab Matriz</div>
+                        <div class="text-xs font-semibold text-emerald-700">SUPAF / GEPAF</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-5 align-top">
+                    <span class="inline-block bg-emerald-100 text-emerald-900 font-bold text-xs px-2.5 py-1 rounded-md">Coordenação e Fiscalização Nacional</span>
+                  </td>
+                  <td class="py-4 px-5 align-top text-slate-600 leading-relaxed">
+                    Supervisão nacional, interlocução institucional com o CCS, controle da relação consolidada de Cooperativas Aderentes no SEI e tratamento de intercorrências de caráter geral.
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-emerald-50/40 bg-slate-50/60">
+                  <td class="py-4 px-5 align-top">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="map" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-slate-800">Conab SUREGs</div>
+                        <div class="text-xs font-semibold text-teal-700">27 Unidades da Federação</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-5 align-top">
+                    <span class="inline-block bg-teal-100 text-teal-900 font-bold text-xs px-2.5 py-1 rounded-md">Execução e Fiscalização Regional</span>
+                  </td>
+                  <td class="py-4 px-5 align-top text-slate-600 leading-relaxed">
+                    Assinatura regional do Anexo 6, envio de cartões de autógrafos, solicitação de contas (Anexo 1), emissão de Ordens Bancárias (OB), autorização de desbloqueio (Anexo 3) e encerramento de projetos.
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-4 px-5 align-top">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-slate-200 text-slate-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="network" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-slate-800">Sicoob Confederação</div>
+                        <div class="text-xs font-semibold text-slate-600">Cooperativa de 3º grau</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-5 align-top">
+                    <span class="inline-block bg-slate-200 text-slate-800 font-bold text-xs px-2.5 py-1 rounded-md">Entidade Gestora e Representante Sistêmica</span>
+                  </td>
+                  <td class="py-4 px-5 align-top text-slate-600 leading-relaxed">
+                    Orientação às 14 Centrais e às Singulares, validação formal/cadastral dos Termos de Adesão (Anexo 6), cadastro consolidado de aderentes, manutenção da <strong>trava sistêmica de TI</strong> e monitoramento sistêmico.
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-emerald-50/40 bg-slate-50/60">
+                  <td class="py-4 px-5 align-top">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <div class="font-extrabold text-slate-800">Cooperativas Singulares Aderentes</div>
+                        <div class="text-xs font-semibold text-amber-700">Instituições Financeiras (1º grau)</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-5 align-top">
+                    <span class="inline-block bg-amber-100 text-amber-900 font-bold text-xs px-2.5 py-1 rounded-md">Instituições Financeiras Executoras</span>
+                  </td>
+                  <td class="py-4 px-5 align-top text-slate-600 leading-relaxed">
+                    Atendimento bancário direto às organizações: abertura e manutenção gratuita das contas, aplicação automática, movimentação exclusiva mediante ofício da SUREG e envio tempestivo de extratos.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl px-5 py-3 flex items-center gap-3 text-sm text-emerald-900">
+            <i data-lucide="info" class="w-5 h-5 text-emerald-700 shrink-0"></i>
+            <span><strong>Regra de Ouro da Governança:</strong> A Sicoob Confederação coordena, valida e provê a trava de TI; o atendimento bancário diário ocorre diretamente entre cada <strong>SUREG</strong> e a <strong>Cooperativa Singular Aderente</strong>.</span>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">3 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 4: ETAPA ZERO - ANEXO 6 ==================== -->
+      <section class="slide" data-notes="Alinhar na reunião o cronograma das primeiras adesões e confirmar se o envio consolidado mensal à GEPAF será centralizado pela nova equipe de Desenvolvimento de Agronegócios/Operações no CCS.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Pré-requisito de Habilitação</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Etapa Zero — Adesão das Singulares (Anexo 6) e Fluxo Mensal</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Anexo 6</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-4">
+          <!-- Fluxo em 4 etapas -->
+          <div class="grid grid-cols-4 gap-4 flex-1">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">1</span>
+                <span class="text-[11px] font-bold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Singular</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Preenchimento e Documentos</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                A cooperativa preenche o <strong>Termo de Adesão (Anexo 6)</strong> indicando obrigatoriamente <strong>2 pontos focais</strong> (Área Financeira/Operacional e Área Técnica/Gerencial).
+              </p>
+              <div class="mt-auto bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div class="text-[11px] font-bold text-slate-700 mb-1">Anexos obrigatórios:</div>
+                <ul class="text-[11px] text-slate-600 space-y-0.5 list-disc list-inside">
+                  <li>Autorização ativa no BACEN</li>
+                  <li>Estatuto Social atualizado e CNPJ</li>
+                  <li>Atas de eleição/homologação BACEN (ou procuração pública)</li>
+                  <li>Documentos dos signatários</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">2</span>
+                <span class="text-[11px] font-bold uppercase text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">CCS</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Validação pela Confederação</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                A Sicoob Confederação recepciona o Termo de Adesão e realiza a conferência prévia de conformidade:
+              </p>
+              <ul class="text-xs text-slate-600 space-y-2 mt-1">
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> Regularidade formal e cadastral</li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> Poderes de representação dos dirigentes</li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i> Assinatura do campo de <strong>conferência e validação sistêmica</strong> no Anexo 6</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">3</span>
+                <span class="text-[11px] font-bold uppercase text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">SUREG</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Assinatura Eletrônica Regional</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                O Termo de Adesão é formalizado eletronicamente pelos três níveis envolvidos:
+              </p>
+              <div class="space-y-2 mt-auto">
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs">
+                  <strong class="text-slate-800">Cooperativa Aderente:</strong> 2 representantes legais
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs">
+                  <strong class="text-slate-800">Sicoob Confederação:</strong> validação sistêmica
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs">
+                  <strong class="text-emerald-900">SUREG Conab (UF):</strong> Superintendente Regional + Gerente Financeiro e Adm.
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-400 text-emerald-950 font-black text-sm flex items-center justify-center">4</span>
+                <span class="text-[11px] font-bold uppercase text-emerald-950 bg-emerald-300 px-2.5 py-0.5 rounded-full">Mensal</span>
+              </div>
+              <h3 class="font-extrabold text-white text-base mb-2">Reporte à Conab Matriz</h3>
+              <p class="text-xs text-emerald-100 leading-relaxed mb-3">
+                Envio <strong>mensal</strong> (ou a cada nova adesão/alteração) por e-mail à <strong>GEPAF/SUPAF</strong> contendo:
+              </p>
+              <div class="space-y-2.5 mt-auto">
+                <div class="bg-white/10 rounded-xl p-3 text-[11px] leading-snug">
+                  <strong class="text-emerald-300 block mb-0.5">1. Relação Consolidada Atualizada</strong>
+                  Razão social, nome fantasia, CNPJ, Central vinculada, UF/municípios e contatos financeiro/técnico.
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 text-[11px] leading-snug">
+                  <strong class="text-emerald-300 block mb-0.5">2. Cópias Digitais dos Anexos 6</strong>
+                  Termos assinados para registro e juntada formal ao <strong>SEI nº 21200.009466/2026-31</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta Vermelho -->
+          <div class="bg-red-50 border-l-4 border-red-600 rounded-r-xl px-5 py-3.5 flex items-center gap-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </div>
+            <div class="text-sm text-red-900">
+              <strong class="uppercase tracking-wide">Condição Obrigatória:</strong> Nenhuma cooperativa singular pode iniciar operações bancárias no âmbito do PAA antes da formalização integral do <strong>Termo de Adesão (Anexo 6)</strong>.
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">4 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 5: ESTRUTURA DAS CONTAS E TARIFA ZERO ==================== -->
+      <section class="slide" data-notes="Reforçar que o AC nº 37/2026 trabalha exclusivamente com contas-poupança (bloqueada + livre movimentação vinculada). Os recursos depositados via OB pertencem ao orçamento do PAA conforme Termo de Pactuação (TPAF), jamais caracterizando remuneração ou repasse à cooperativa.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Arquitetura Bancária do PAA</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Estrutura das Contas e Regra de Tarifa Zero</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Decreto nº 11.802/2023</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
+          <!-- Diagrama de 2 Contas -->
+          <div class="grid grid-cols-11 gap-4 items-stretch flex-1">
+            <!-- Conta 1 -->
+            <div class="col-span-5 bg-white rounded-2xl border-2 border-emerald-700 p-6 shadow-sm flex flex-col">
+              <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                <div class="w-12 h-12 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Conta 1 • Não Livre Movimentação</span>
+                  <h3 class="text-lg font-black text-slate-800 leading-tight">Conta-Poupança Bloqueada (Vinculada)</h3>
+                </div>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="arrow-down-circle" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span>Recebe exclusivamente os depósitos da Conab via <strong>Ordem Bancária (OB)</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span><strong>Aplicação automática integral</strong> em caderneta de poupança (ou equivalente com mesmas garantias e liquidez imediata).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                  <span><strong>Principal e rendimentos permanecem 100% bloqueados</strong> e marcados como recursos públicos do Tesouro Nacional.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="ban" class="w-4 h-4 text-red-600 shrink-0 mt-1"></i>
+                  <span>Movimentação estritamente à ordem formal da Conab — <strong>nunca</strong> por pedido direto da organização.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Seta Conectora -->
+            <div class="col-span-1 flex flex-col items-center justify-center text-center px-1">
+              <div class="bg-amber-100 border border-amber-300 text-amber-900 rounded-xl p-2.5 shadow-sm mb-2">
+                <i data-lucide="file-check-2" class="w-6 h-6 mx-auto text-amber-700 mb-1"></i>
+                <div class="text-[10px] font-extrabold uppercase leading-tight">Ofício Anexo 3</div>
+              </div>
+              <i data-lucide="arrow-right" class="w-9 h-9 text-emerald-700"></i>
+              <div class="text-[10px] font-bold text-slate-500 mt-1 leading-tight">Até 2 dias úteis</div>
+            </div>
+
+            <!-- Conta 2 -->
+            <div class="col-span-5 bg-white rounded-2xl border-2 border-teal-600 p-6 shadow-sm flex flex-col">
+              <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="unlock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Conta 2 • Operação da Organização</span>
+                  <h3 class="text-lg font-black text-slate-800 leading-tight">Conta-Poupança de Livre Movimentação</h3>
+                </div>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="building" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i>
+                  <span>Aberta na <strong>Cooperativa Aderente escolhida</strong> pela organização de agricultores familiares.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-square" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i>
+                  <span>Recebe transferências da conta bloqueada <strong>somente após autorização formal da SUREG (Ofício Anexo 3)</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="wallet" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i>
+                  <span>A partir do crédito regular, a organização realiza livre movimentação para pagamento dos produtores e execução do projeto PAA.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i>
+                  <span>Extratos disponíveis à Conab e aos órgãos de controle sempre que solicitados.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pilar Tarifa Zero -->
+          <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white rounded-2xl p-5 flex items-center gap-5 shadow-md">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-400/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+              <i data-lucide="badge-percent" class="w-8 h-8 text-emerald-300"></i>
+            </div>
+            <div class="flex-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Pilar da Tarifa Zero — Decreto nº 11.802/2023 (Art. 18, parágrafo único)</div>
+              <p class="text-sm text-emerald-50 leading-relaxed">
+                <strong>Isenção integral</strong> de taxas, tarifas bancárias, comissões, remuneração ou ressarcimento para a Conab e para as organizações beneficiárias em ambas as contas. <strong>Não há repasse orçamentário ao Sicoob</strong> — os valores das OBs pertencem exclusivamente aos projetos aprovados conforme Termo de Pactuação da Agricultura Familiar (TPAF).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">5 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 6: FLUXO FASE 1 ==================== -->
+      <section class="slide" data-notes="Frisar que o Anexo 4 (Termo de Autorização da organização) respalda a cooperativa perante a organização para cumprir ordens da Conab, mas NÃO substitui a ordem formal prévia da Conab (Anexo 3) para qualquer resgate, transferência, remanejamento ou devolução.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Rito Operacional • Passos 1 a 5</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Fluxo Operacional — Fase 1: Abertura e Regularização das Contas</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Pré-Depósito</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-5 gap-3.5 flex-1">
+            <!-- Passo 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">1</span>
+                <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">SUREG</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-sm mb-2">Credenciamento da SUREG</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                SUREG envia ofício à Cooperativa Aderente com Portarias de nomeação, RG e CPF do Superintendente e Gerente Adm./Fin. para confecção do <strong>cartão de autógrafos</strong>, lista de fiscais do PAA e relação das organizações selecionadas (Razão Social, CNPJ e endereço).
+              </p>
+            </div>
+
+            <!-- Passo 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-700 text-white font-black text-sm flex items-center justify-center">2</span>
+                <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">SUREG</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-sm mb-2">Solicitação de Abertura</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                SUREG expede o <strong>Ofício Anexo 1</strong> solicitando abertura do par de contas-poupança (bloqueada + livre movimentação), já autorizando a aplicação automática e determinando a marcação de recursos públicos no sistema.
+              </p>
+              <div class="mt-auto pt-3">
+                <span class="inline-block w-full text-center bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] py-1 rounded-lg">Ofício Anexo 1</span>
+              </div>
+            </div>
+
+            <!-- Passo 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">3</span>
+                <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Cooperativa</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-sm mb-2">Abertura e Confirmação</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                A Cooperativa Aderente abre ambas as contas com a <strong>trava sistêmica acionada</strong> e devolve o <strong>Ofício Anexo 2</strong> à SUREG informando agência/PA, operação e números completos com dígito.
+              </p>
+              <div class="mt-auto pt-3">
+                <span class="inline-block w-full text-center bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[11px] py-1 rounded-lg">Ofício Anexo 2</span>
+              </div>
+            </div>
+
+            <!-- Passo 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">4</span>
+                <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">PA + Org.</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-sm mb-2">Regularização Cadastral</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                SUREG orienta a organização a comparecer ao Ponto de Atendimento. A Cooperativa valida RG/CPF dos representantes, CNPJ e Estatuto Social e <strong>comunica imediatamente à SUREG</strong> qualquer pendência ou restrição no <strong>CADIN</strong>.
+              </p>
+            </div>
+
+            <!-- Passo 5 -->
+            <div class="bg-white rounded-2xl border-2 border-amber-400 p-4 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center">5</span>
+                <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Obrigatório</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-sm mb-2">Coleta do Termo (Anexo 4)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                No ato da regularização, a Cooperativa colhe o <strong>Anexo 4</strong> (irrevogável e irretratável), respaldando perante a organização o cumprimento das ordens da Conab, aplicação automática, extratos e devoluções ao Tesouro.
+              </p>
+              <div class="mt-auto pt-3">
+                <span class="inline-block w-full text-center bg-amber-100 text-amber-900 font-bold text-[11px] py-1 rounded-lg">Termo Anexo 4</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl px-5 py-3 flex items-center gap-3 text-sm text-amber-950">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+            <span><strong>Atenção Operacional:</strong> O <strong>Anexo 4</strong> respalda a cooperativa perante o cliente, mas <strong>não dispensa</strong> o ofício formal específico da Conab (Anexo 3) para qualquer liberação, remanejamento ou restituição de saldo.</span>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">6 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 7: FLUXO FASE 2 ==================== -->
+      <section class="slide" data-notes="Enfatizar dois pontos críticos nesta etapa: o SLA máximo de 2 dias úteis após o recebimento do Ofício Anexo 3 para transferir os valores à conta de livre movimentação, e o tratamento dos rendimentos da conta bloqueada, que pertencem integralmente ao Tesouro Nacional.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Ciclo Financeiro • Passos 6 a 9</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Fluxo Operacional — Fase 2: Depósito, Desbloqueio e Encerramento</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">SLA: Até 2 Dias Úteis</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-between gap-5">
+          <div class="grid grid-cols-4 gap-4 flex-1">
+            <!-- Passo 6 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-full bg-emerald-700 text-white font-black text-base flex items-center justify-center">6</span>
+                <span class="text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">SUREG</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Depósito via Ordem Bancária</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A SUREG emite <strong>Ordem Bancária (OB)</strong> de crédito diretamente para a <strong>conta-poupança bloqueada</strong> da organização. Os recursos entram automaticamente em aplicação financeira.
+              </p>
+              <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                <i data-lucide="banknote" class="w-4 h-4"></i> Crédito exclusivo na bloqueada
+              </div>
+            </div>
+
+            <!-- Passo 7 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-full bg-emerald-700 text-white font-black text-base flex items-center justify-center">7</span>
+                <span class="text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">SUREG</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Autorização de Resgate (Anexo 3)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Validada a execução do PAA, a SUREG encaminha o <strong>Ofício Anexo 3</strong> (assinado conforme cartão de autógrafos) indicando o valor exato a ser resgatado e transferido.
+              </p>
+              <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                <i data-lucide="file-signature" class="w-4 h-4"></i> Conferência via autógrafos
+              </div>
+            </div>
+
+            <!-- Passo 8 -->
+            <div class="bg-emerald-900 text-white rounded-2xl p-5 shadow-md flex flex-col ring-2 ring-emerald-500">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-full bg-emerald-400 text-emerald-950 font-black text-base flex items-center justify-center">8</span>
+                <span class="text-[11px] font-extrabold uppercase bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-full">SLA Crítico</span>
+              </div>
+              <h3 class="font-extrabold text-white text-base mb-2">Transferência p/ Livre Movimentação</h3>
+              <p class="text-sm text-emerald-100 leading-relaxed">
+                A Cooperativa Aderente efetua o resgate na conta bloqueada e o crédito exclusivo na conta de livre movimentação vinculada em <strong class="text-amber-300">até 2 dias úteis</strong> após o recebimento do Anexo 3.
+              </p>
+              <div class="mt-auto pt-4">
+                <div class="bg-white/10 rounded-xl p-2.5 text-center text-xs font-extrabold text-emerald-300">
+                  Prazo Máximo: 2 Dias Úteis
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 9 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-full bg-slate-700 text-white font-black text-base flex items-center justify-center">9</span>
+                <span class="text-[11px] font-bold uppercase bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">Encerramento</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 text-base mb-2">Restituição ao Tesouro Nacional</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ao término, rescisão ou inexecução, mediante ofício formal da SUREG ou Matriz, a Cooperativa resgata <strong>100% do saldo principal não utilizado + 100% dos rendimentos</strong> e restitui à <strong>Conta Única do Tesouro Nacional</strong> (via GRU ou transferência oficial).
+              </p>
+            </div>
+          </div>
+
+          <!-- Card de Atenção: Rendimentos -->
+          <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="coins" class="w-6 h-6"></i>
+            </div>
+            <div class="text-sm text-amber-950 leading-relaxed">
+              <strong class="uppercase text-amber-900">Regra sobre Rendimentos Financeiros:</strong> Os rendimentos gerados pela aplicação automática na conta bloqueada <strong>pertencem ao Tesouro Nacional</strong> — permanecem integralmente bloqueados e são devolvidos à Conta Única no encerramento do projeto, mediante ofício da Conab.
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">7 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 8: GUIA RÁPIDO DOS 6 ANEXOS ==================== -->
+      <section class="slide" data-notes="Material desenhado como folha de consulta rápida para o CCS incluir nos comunicados e manuais internos voltados às 14 Centrais e aos gerentes dos Postos de Atendimento.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Consulta Rápida para a Rede</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Guia Rápido dos 6 Anexos do Acordo nº 37/2026</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Documentação Padrão</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 flex flex-col justify-center">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3 px-4 w-[11%]">Anexo</th>
+                  <th class="py-3 px-4 w-[24%]">Instrumento</th>
+                  <th class="py-3 px-4 w-[16%]">Emissor</th>
+                  <th class="py-3 px-4 w-[16%]">Destinatário</th>
+                  <th class="py-3 px-4 w-[33%]">Finalidade Prática</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-emerald-700 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 1</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Solicitação de Abertura de Contas</td>
+                  <td class="py-3.5 px-4 text-emerald-800 font-semibold">SUREG Conab</td>
+                  <td class="py-3.5 px-4 text-slate-600">Cooperativa Aderente</td>
+                  <td class="py-3.5 px-4 text-slate-600 text-xs leading-relaxed">Solicita abertura do par de contas-poupança e autoriza aplicação automática.</td>
+                </tr>
+                <tr class="hover:bg-emerald-50/40 bg-slate-50/60">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-teal-700 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 2</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Comunicação de Abertura de Contas</td>
+                  <td class="py-3.5 px-4 text-amber-800 font-semibold">Cooperativa Aderente</td>
+                  <td class="py-3.5 px-4 text-slate-600">SUREG Conab</td>
+                  <td class="py-3.5 px-4 text-slate-600 text-xs leading-relaxed">Informa agência/PA, operação e números completos das contas abertas.</td>
+                </tr>
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-emerald-700 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 3</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Autorização de Resgate / Transferência</td>
+                  <td class="py-3.5 px-4 text-emerald-800 font-semibold">SUREG Conab</td>
+                  <td class="py-3.5 px-4 text-slate-600">Cooperativa Aderente</td>
+                  <td class="py-3.5 px-4 text-slate-600 text-xs leading-relaxed">Autoriza resgate da bloqueada para a livre movimentação (<strong>prazo: até 2 dias úteis</strong>).</td>
+                </tr>
+                <tr class="hover:bg-emerald-50/40 bg-slate-50/60">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-amber-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 4</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Termo de Autorização da Organização</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-semibold">Organização Beneficiária</td>
+                  <td class="py-3.5 px-4 text-slate-600">Cooperativa Aderente</td>
+                  <td class="py-3.5 px-4 text-slate-600 text-xs leading-relaxed">Autorização irrevogável respaldando ordens da Conab, extratos e devolução ao Tesouro.</td>
+                </tr>
+                <tr class="hover:bg-emerald-50/40">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-slate-700 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 5</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Plano de Trabalho</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-semibold">Conab &amp; Sicoob Confederação</td>
+                  <td class="py-3.5 px-4 text-slate-600">Partícipes</td>
+                  <td class="py-3.5 px-4 text-slate-600 text-xs leading-relaxed">Referência técnica, justificativa institucional e cronograma de 60 meses.</td>
+                </tr>
+                <tr class="hover:bg-emerald-50/40 bg-emerald-50/60">
+                  <td class="py-3.5 px-4"><span class="inline-block bg-red-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-md">Anexo 6</span></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-800">Termo de Adesão</td>
+                  <td class="py-3.5 px-4 text-amber-800 font-semibold">Cooperativa Singular</td>
+                  <td class="py-3.5 px-4 text-slate-600">Confederação &amp; SUREG</td>
+                  <td class="py-3.5 px-4 text-slate-700 font-medium text-xs leading-relaxed"><strong>Pré-requisito obrigatório:</strong> habilita juridicamente a singular a operar o Acordo nº 37/2026.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">8 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 9: TRAVAS, RESPONSABILIDADES E CONTINUIDADE ==================== -->
+      <section class="slide" data-notes="Confirmar com a equipe técnica do CCS se a parametrização da trava sistêmica de impenhorabilidade e marcação de recursos públicos no sistema único do Sicoob já está ativa, testada e disponível para as cooperativas singulares.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Segurança Jurídica e Tecnológica</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Travas de Segurança, Responsabilidades e Continuidade</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Gestão de Riscos</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 grid grid-cols-2 gap-4">
+          <!-- Bloco 1 -->
+          <div class="bg-white rounded-2xl border-l-4 border-l-emerald-700 border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800">Trava Sistêmica de Impenhorabilidade (TI)</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A <strong>Sicoob Confederação</strong> deve manter ativa na infraestrutura centralizada de TI a parametrização que identifica as contas bloqueadas como <strong>recursos públicos da Conta Única do Tesouro Nacional</strong>, prevenindo bloqueios judiciais automatizados e saques sem autorização formal da Conab.
+            </p>
+          </div>
+
+          <!-- Bloco 2 -->
+          <div class="bg-white rounded-2xl border-l-4 border-l-red-600 border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                <i data-lucide="octagon-alert" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800">Interrupção Cautelar pela Conab</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A Conab (Matriz ou SUREG) pode determinar formalmente à Cooperativa Aderente a <strong>imediata interrupção de transferências</strong> e/ou a <strong>manutenção do bloqueio</strong> dos recursos diante de indícios de desvio, inexecução ou desconformidade nas normas do PAA.
+            </p>
+          </div>
+
+          <!-- Bloco 3 -->
+          <div class="bg-white rounded-2xl border-l-4 border-l-slate-700 border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800">Matriz de Responsabilidades</h3>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li><strong class="text-slate-800">Cooperativa Aderente:</strong> Responde integralmente pela execução local, falhas operacionais ou movimentações sem ofício da Conab.</li>
+              <li><strong class="text-slate-800">Sicoob Confederação:</strong> Responde pela infraestrutura central, monitoramento sistêmico e atua como <strong>fiadora tecnológica, operacional e financeira</strong> (solidária na recomposição do erário em caso de iliquidez da singular ou falha central).</li>
+              <li><strong class="text-emerald-800">Excludente:</strong> Sem responsabilidade do Sicoob/cooperativas por malversação praticada exclusivamente pela organização <em>após</em> transferência regular para a livre movimentação.</li>
+            </ul>
+          </div>
+
+          <!-- Bloco 4 -->
+          <div class="bg-white rounded-2xl border-l-4 border-l-amber-500 border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800">Manutenção Mínima e Transição Operacional</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-2">
+              É vedado cancelar ou encerrar unilateralmente contas vinculadas pelo prazo mínimo de <strong>2 anos (24 meses)</strong> a partir da abertura.
+            </p>
+            <p class="text-xs text-slate-600 leading-relaxed bg-amber-50 border border-amber-200 rounded-xl p-3 mt-auto">
+              Em caso de denúncia (aviso prévio mínimo de <strong>90 dias</strong>), rescisão ou término de vigência, as contas ativas devem ser mantidas <strong>gratuitamente</strong> até a conclusão dos projetos em curso (limite de até 2 anos).
+            </p>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">9 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 10: FISCALIZAÇÃO, TRANSPARÊNCIA E LGPD ==================== -->
+      <section class="slide" data-notes="Ressaltar o prazo de transparência ativa (Cláusula 11ª, item 11.2), cujo limite de 20 dias venceu em 27/12/2026 — será checado no Slide 12 para juntada do comprovante no SEI. Destacar também a diferença entre o prazo contratual de 2 dias úteis (Sicoob -> Conab) e o prazo regulatório de 3 dias úteis (Conab -> ANPD).">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Conformidade e Prazos Legais</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Fiscalização, Órgãos de Controle e LGPD</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Cláusulas 6ª, 10ª e 11ª</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 grid grid-cols-3 gap-5">
+          <!-- Coluna 1 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+              <i data-lucide="gavel" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800 mb-3">Fiscalização e Controle</h3>
+            <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-1">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0"></span>
+                <span>Conab designa fiscais titulares e substitutos na Matriz e SUREGs em até <strong>30 dias</strong> após o DOU (minuta do Ato <code class="text-xs bg-slate-100 px-1 rounded">SEI 58516981</code> em trâmite).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0"></span>
+                <span>Fornecimento tempestivo de <strong>extratos mensais ou sob demanda</strong> às SUREGs e livre acesso à Conab, <strong>CGU e TCU</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0"></span>
+                <span>Descumprimento não sanado pode gerar suspensão, rescisão do Termo de Adesão e transferência das contas a outro parceiro.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Coluna 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+              <i data-lucide="globe" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800 mb-3">Transparência Ativa</h3>
+            <div class="text-xs font-bold uppercase text-amber-700 mb-2">Cláusula 11ª, item 11.2</div>
+            <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-1">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <span>Divulgação da celebração e do <strong>inteiro teor</strong> do Acordo nos sites oficiais da Conab e do Sicoob em até <strong>20 dias</strong> da assinatura.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <span>Manutenção ativa durante toda a vigência e por no mínimo <strong>180 dias após o término</strong>, resguardados dados pessoais (LGPD).</span>
+              </li>
+            </ul>
+            <div class="mt-4 bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 font-semibold">
+              Marco de Checagem: prazo de 20 dias vencido em <strong>27/12/2026</strong> — validar comprovante para juntada ao SEI.
+            </div>
+          </div>
+
+          <!-- Coluna 3 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center mb-4">
+              <i data-lucide="fingerprint" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800 mb-3">Proteção de Dados (LGPD)</h3>
+            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Cláusula 6ª • Lei nº 13.709/2018</div>
+            <ul class="space-y-3 text-sm text-slate-600 leading-relaxed flex-1">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-700 mt-2 shrink-0"></span>
+                <span><strong>Conab:</strong> Controladora | <strong>Sicoob Confederação e Singulares:</strong> Operadoras (ressalvadas obrigações próprias junto ao BACEN/PLD).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-700 mt-2 shrink-0"></span>
+                <span><strong>Vedado</strong> o uso comercial alheio ao PAA ou transferência internacional irregular.</span>
+              </li>
+            </ul>
+            <div class="mt-4 bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-900">
+              <strong>Incidentes de Segurança:</strong> notificar formalmente a Conab em <strong>até 2 dias úteis</strong> (para viabilizar o prazo legal de 3 dias úteis perante a ANPD).
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">10 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 11: FAQ OPERACIONAL ==================== -->
+      <section class="slide" data-notes="Este slide responde diretamente aos questionamentos práticos que costumam surgir nos Postos de Atendimento ao operar contas vinculadas do PAA, servindo de base para o material de orientação do Sicoob às cooperativas.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Orientação aos Postos de Atendimento</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Antecipando Dúvidas da Ponta (FAQ para Cooperativas)</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">5 Perguntas-Chave</span>
+        </header>
+
+        <div class="flex-1 px-10 py-5 flex flex-col justify-between gap-2.5">
+          <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-sm flex items-start gap-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">A organização trouxe o Anexo 4 assinado e pediu para sacar ou transferir. Posso liberar?</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong class="text-red-600">Não.</strong> O Anexo 4 nunca autoriza movimentação autônoma. Toda liberação, remanejamento ou devolução exige ofício formal prévio e específico da Conab (ex.: Anexo 3), conferido contra o cartão de autógrafos da SUREG.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-sm flex items-start gap-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Identificamos pendência documental ou restrição no CADIN durante a regularização da conta. O que fazer?</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Comunicar <strong>imediatamente</strong> à SUREG responsável para deliberação e orientações antes da operacionalização da conta.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-sm flex items-start gap-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Posso cobrar tarifa de manutenção, pacote de serviços ou encerrar conta sem movimentação?</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed"><strong class="text-red-600">Não.</strong> Ambas as contas têm <strong>tarifa zero</strong> e não podem ser encerradas unilateralmente pelo período mínimo de <strong>2 anos</strong> a partir da abertura.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-sm flex items-start gap-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">O que fazer com os rendimentos da poupança na conta bloqueada?</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Permanecem integralmente bloqueados junto ao principal e são <strong>restituídos à Conta Única do Tesouro Nacional</strong> no encerramento do projeto, mediante ofício da Conab.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-sm flex items-start gap-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">Como a cooperativa valida se quem assinou o ofício pela Conab tem alçada?</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Conferindo as assinaturas com a <strong>ficha/cartão de autógrafos</strong> e as Portarias de nomeação do Superintendente Regional e do Gerente Financeiro e Administrativo enviadas previamente pela SUREG.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">11 / 12</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 12: CHECKLIST E CANAIS OFICIAIS ==================== -->
+      <section class="slide" data-notes="Conduzir a checagem item a item dos 4 pontos do checklist (referentes ao e-mail de 14/12/2026) com a equipe do CCS, registrar os nomes dos pontos focais definitivos e alinhar a previsão de chegada dos primeiros Termos de Adesão (Anexo 6) para o ciclo do PAA 2027.">
+        <header class="bg-header-bar text-white px-10 py-4 flex items-center justify-between shrink-0">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-200">Encaminhamentos • Reunião 08/01/2027</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Pontos de Checagem e Canais Oficiais</h2>
+          </div>
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">Ações Imediatas</span>
+        </header>
+
+        <div class="flex-1 px-10 py-6 grid grid-cols-12 gap-6">
+          <!-- Bloco Esquerdo: Checklist -->
+          <div class="col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+              <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-5 h-5 text-emerald-700"></i>
+                Checklist de Alinhamento (E-mail de 14/12/2026)
+              </h3>
+              <span class="text-[11px] font-semibold text-slate-400">Clique para marcar</span>
+            </div>
+
+            <div class="space-y-3 flex-1 flex flex-col justify-between">
+              <div onclick="toggleMeetingCheck(this)" class="cursor-pointer group flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+                <div class="check-box w-5 h-5 mt-0.5 rounded border-2 border-slate-300 flex items-center justify-center shrink-0 bg-white">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden check-icon"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-800">1. Transparência Ativa <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded ml-1">Prazo: 27/12/2026</span></div>
+                  <p class="text-xs text-slate-600 mt-0.5">Confirmar publicação do inteiro teor no site do Sicoob e recolher comprovante/link para juntada ao SEI nº 21200.009466/2026-31.</p>
+                </div>
+              </div>
+
+              <div onclick="toggleMeetingCheck(this)" class="cursor-pointer group flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+                <div class="check-box w-5 h-5 mt-0.5 rounded border-2 border-slate-300 flex items-center justify-center shrink-0 bg-white">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden check-icon"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-800">2. Trava Sistêmica de Impenhorabilidade (TI)</div>
+                  <p class="text-xs text-slate-600 mt-0.5">Validar se a parametrização no sistema único está ativa para marcação das contas como recursos do Tesouro Nacional.</p>
+                </div>
+              </div>
+
+              <div onclick="toggleMeetingCheck(this)" class="cursor-pointer group flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+                <div class="check-box w-5 h-5 mt-0.5 rounded border-2 border-slate-300 flex items-center justify-center shrink-0 bg-white">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden check-icon"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-800">3. Comunicação à Rede (14 Centrais + Singulares)</div>
+                  <p class="text-xs text-slate-600 mt-0.5">Alinhar plano de divulgação dos termos, anexos e fluxos aos PAs para evitar recusa de atendimento ou cobrança de tarifas.</p>
+                </div>
+              </div>
+
+              <div onclick="toggleMeetingCheck(this)" class="cursor-pointer group flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition-all">
+                <div class="check-box w-5 h-5 mt-0.5 rounded border-2 border-slate-300 flex items-center justify-center shrink-0 bg-white">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-white hidden check-icon"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-800">4. Ponto Focal Contínuo no CCS</div>
+                  <p class="text-xs text-slate-600 mt-0.5">Formalizar responsável em Desenvolvimento de Agronegócios/Operações para gestão de adesões, envio mensal do Anexo 6 e interface com SUREGs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco Direito: Canais Oficiais -->
+          <div class="col-span-5 flex flex-col gap-4">
+            <div class="bg-institutional text-white rounded-2xl p-6 shadow-md flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="headset" class="w-4 h-4"></i> Canais Oficiais Conab
+                </div>
+
+                <div class="bg-white/10 border border-white/15 rounded-xl p-4 mb-4">
+                  <div class="text-xs font-bold uppercase text-emerald-300 mb-1">Gestão Nacional e Adesões</div>
+                  <div class="text-base font-extrabold">Conab Matriz — SUPAF / GEPAF</div>
+                  <div class="mt-2.5 space-y-1.5 text-sm text-emerald-50">
+                    <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-emerald-300"></i> (61) 3312-6271 / (61) 3312-2230</div>
+                    <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-emerald-300"></i> gepaf@conab.gov.br</div>
+                    <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-300"></i> SGAS Qd. 901, Bl. A, Lt. 69 — Brasília/DF</div>
+                  </div>
+                </div>
+
+                <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+                  <div class="text-xs font-bold uppercase text-emerald-300 mb-1">Operação Diária nos Estados</div>
+                  <div class="text-base font-extrabold">Rede Regional — 27 SUREGs</div>
+                  <p class="text-xs text-emerald-100/90 mt-1.5 leading-relaxed">
+                    Relação completa de contatos dos <strong>Superintendentes Regionais</strong>, Gerências de Operações (<strong>GEOPE / GEOSE</strong>) e Setores de Programas/PAA (<strong>SEPAB / SEOPI</strong>) já enviada ao Sicoob em 14/12/2026.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-white/15 text-center">
+                <span class="text-sm font-bold text-emerald-200">Obrigado! Espaço aberto para dúvidas e encaminhamentos.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="px-10 py-2.5 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-400 shrink-0">
+          <span>Acordo de Cooperação nº 37/2026 • Conab (SUPAF/GEPAF) &amp; Sicoob Confederação</span>
+          <span class="font-bold text-emerald-700">12 / 12</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Gaveta de Notas do Apresentador -->
+  <div id="notes-drawer" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-[920px] max-w-[95vw] bg-slate-800/95 backdrop-blur border border-slate-600 text-slate-100 rounded-xl p-4 shadow-2xl z-40">
+    <div class="flex items-center justify-between mb-1.5">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+        <i data-lucide="mic" class="w-3.5 h-3.5"></i> Notas do Apresentador — Slide <span id="notes-slide-num">1</span>
+      </span>
+      <button onclick="toggleNotes()" class="text-slate-400 hover:text-white text-xs font-semibold">Fechar (N)</button>
+    </div>
+    <p id="notes-text" class="text-sm text-slate-200 leading-relaxed"></p>
+  </div>
+
+  <!-- Barra de Controles Inferior -->
+  <div id="controls-bar" class="h-16 bg-slate-950 border-t border-slate-800 px-6 flex items-center justify-between text-slate-200 select-none">
+    <div class="flex items-center gap-3">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 hidden sm:inline">Conab &amp; Sicoob • AC nº 37/2026</span>
+      <span class="text-slate-600 hidden sm:inline">|</span>
+      <div class="w-36 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+        <div id="progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 8.33%"></div>
+      </div>
+      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300">01 / 12</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold flex items-center gap-1.5 transition-colors" title="Anterior (←)">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Anterior
+      </button>
+      <button onclick="nextSlide()" class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold flex items-center gap-1.5 transition-colors" title="Próximo (→)">
+        Próximo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="toggleNotes()" id="btn-notes" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="Notas do Apresentador (N)">
+        <i data-lucide="sticky-note" class="w-4 h-4 text-emerald-400"></i> <span class="hidden md:inline">Notas (N)</span>
+      </button>
+      <button onclick="toggleFullscreen()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="Tela Cheia (F)">
+        <i data-lucide="maximize" class="w-4 h-4 text-emerald-400"></i> <span class="hidden md:inline">Tela Cheia</span>
+      </button>
+      <button onclick="window.print()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="Exportar PDF (Ctrl+P)">
+        <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i> <span class="hidden md:inline">Exportar PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentIndex = 0;
+
+    function scaleDeck() {
+      const viewport = document.getElementById('stage-viewport');
+      const scaler = document.getElementById('deck-scaler');
+      const pad = 28;
+      const scaleX = (viewport.clientWidth - pad) / 1280;
+      const scaleY = (viewport.clientHeight - pad) / 720;
+      const scale = Math.min(scaleX, scaleY, 1.35);
+      scaler.style.transform = `scale(${scale})`;
+    }
+
+    function updateView() {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+      });
+      const num = String(currentIndex + 1).padStart(2, '0');
+      const total = String(slides.length).padStart(2, '0');
+      document.getElementById('slide-counter').textContent = `${num} / ${total}`;
+      document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+      document.getElementById('notes-slide-num').textContent = currentIndex + 1;
+      document.getElementById('notes-text').textContent = slides[currentIndex].dataset.notes || 'Sem notas adicionais para este slide.';
+    }
+
+    function nextSlide() {
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        updateView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateView();
+      }
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notes-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleMeetingCheck(el) {
+      const box = el.querySelector('.check-box');
+      const icon = el.querySelector('.check-icon');
+      const checked = box.classList.contains('bg-emerald-600');
+      if (!checked) {
+        box.classList.remove('bg-white', 'border-slate-300');
+        box.classList.add('bg-emerald-600', 'border-emerald-600');
+        icon.classList.remove('hidden');
+        el.classList.add('bg-emerald-50/70', 'border-emerald-300');
+      } else {
+        box.classList.add('bg-white', 'border-slate-300');
+        box.classList.remove('bg-emerald-600', 'border-emerald-600');
+        icon.classList.add('hidden');
+        el.classList.remove('bg-emerald-50/70', 'border-emerald-300');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    window.addEventListener('resize', scaleDeck);
+    document.addEventListener('fullscreenchange', () => setTimeout(scaleDeck, 100));
+
+    scaleDeck();
+    updateView();
+  </script>
+</body>
+</html>
